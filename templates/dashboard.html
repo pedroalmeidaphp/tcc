@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Classificador de Pulmão</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1>🫁 Classificador de Pulmão</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="/">Upload</a></li>
+                <li><a href="/dashboard" class="active">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="dashboard-section">
+            <h2>Dashboard de Análises</h2>
+            
+            <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Carregando dados...</p>
+            </div>
+
+            <div id="dashboardContent" style="display: none;">
+                <!-- Estatísticas Gerais -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total de Análises</h3>
+                        <p class="stat-value" id="totalPredictions">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Confiança Média</h3>
+                        <p class="stat-value" id="avgConfidence">0%</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>COVID-19</h3>
+                        <p class="stat-value" id="covid19Count">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pneumonia Viral</h3>
+                        <p class="stat-value" id="viralCount">0</p>
+                    </div>
+                </div>
+
+                <!-- Métricas do Modelo -->
+                <div class="metrics-container">
+                    <h3>Métricas do Modelo</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <p class="metric-label">Acurácia</p>
+                            <p class="metric-value" id="metricAccuracy">-</p>
+                        </div>
+                        <div class="metric-card">
+                            <p class="metric-label">Precisão</p>
+                            <p class="metric-value" id="metricPrecision">-</p>
+                        </div>
+                        <div class="metric-card">
+                            <p class="metric-label">Recall</p>
+                            <p class="metric-value" id="metricRecall">-</p>
+                        </div>
+                        <div class="metric-card">
+                            <p class="metric-label">F1-Score</p>
+                            <p class="metric-value" id="metricF1">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráficos -->
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Distribuição de Classificações</h3>
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Confiança das Predições</h3>
+                        <canvas id="confidenceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Histórico de Predições -->
+                <div class="history-container">
+                    <h3>Histórico de Predições</h3>
+                    <div id="historyTable" class="history-table">
+                        <!-- Será preenchido dinamicamente -->
+                    </div>
+                </div>
+
+                <!-- Informações do Modelo -->
+                <div class="model-info-container">
+                    <h3>Informações do Modelo</h3>
+                    <div id="modelInfo" class="model-info">
+                        <!-- Será preenchido dinamicamente -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="emptyState" class="empty-state">
+                <p>📊 Nenhuma análise realizada ainda.</p>
+                <p>Vá para a página de <a href="/">Upload</a> para começar.</p>
+            </div>
+
+            <div id="errorState" class="error-state" style="display: none;">
+                <p>❌ Erro ao carregar dados do dashboard.</p>
+                <button id="retryBtn" class="btn btn-primary">Tentar Novamente</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

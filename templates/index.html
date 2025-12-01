@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classificador de Pulmão - IA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <img src="/static/img/logo.png" alt="">
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="/" class="active">Upload</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="upload-section">
+            <div class="upload-card">
+                <h2>Análise de Imagem de Pulmão</h2>
+                <p class="subtitle">Envie uma imagem de raio-X de pulmão para análise com IA</p>
+                
+                <div class="upload-area" id="uploadArea">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>Clique para selecionar ou arraste uma imagem aqui</p>
+                    <p class="file-info">PNG, JPG, JPEG, GIF ou BMP (máx. 16 MB)</p>
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                </div>
+
+                <div id="previewContainer" class="preview-container" style="display: none;">
+                    <img id="previewImage" src="" alt="Preview">
+                    <button type="button" id="clearBtn" class="btn btn-secondary">Limpar</button>
+                </div>
+
+                <button id="analyzeBtn" class="btn btn-primary" style="display: none;">
+                    <span id="btnText">Analisar Imagem</span>
+                    <span id="btnSpinner" style="display: none;">⏳</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="resultSection" class="result-section" style="display: none;">
+            <div class="result-card">
+                <h3>Resultado da Análise</h3>
+                
+                <div class="result-content">
+                    <div class="result-image">
+                        <img id="resultImage" src="" alt="Imagem analisada">
+                    </div>
+                    
+                    <div class="result-info">
+                        <div class="result-class">
+                            <p class="label">Classificação:</p>
+                            <p id="resultClass" class="value"></p>
+                        </div>
+                        
+                        <div class="result-confidence">
+                            <p class="label">Confiança:</p>
+                            <div class="confidence-bar">
+                                <div id="confidenceBar" class="confidence-fill"></div>
+                            </div>
+                            <p id="confidenceValue" class="value"></p>
+                        </div>
+                        
+                        <div class="result-probabilities">
+                            <p class="label">Probabilidades:</p>
+                            <div id="probabilitiesContainer" class="probabilities"></div>
+                        </div>
+                        
+                        <div class="result-timestamp">
+                            <p class="label">Análise realizada em:</p>
+                            <p id="resultTimestamp" class="value"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button id="newAnalysisBtn" class="btn btn-primary">Nova Análise</button>
+                    <a href="/dashboard" class="btn btn-secondary">Ver Dashboard</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="errorSection" class="error-section" style="display: none;">
+            <div class="error-card">
+                <h3>❌ Erro na Análise</h3>
+                <p id="errorMessage"></p>
+                <button id="closeErrorBtn" class="btn btn-primary">Tentar Novamente</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
